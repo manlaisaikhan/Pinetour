@@ -1,12 +1,57 @@
-* {
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+*,
+*::before,
+*::after {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+:root {
+  --section-gap: 100px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fdfbf7;
+  color: #111;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
 .background {
   width: 100vw;
   display: flex;
   position: relative;
   flex-direction: column;
   align-items: center;
+}
+
+.hero-bg {
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hero-content {
+  padding: 20vh 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-bg {
+  width: 100%;
+  display: block;
+  position: absolute;
+  z-index: -1;
+}
+
+.lang-btn {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
 }
 .header {
   display: flex;
@@ -27,6 +72,12 @@
   width: 100px;
   height: 22px;
   cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
 }
 .pure {
   font-size: 80px;
@@ -73,6 +124,7 @@
   display: flex;
   justify-content: center;
   gap: 100px;
+  padding: 0 2rem;
 }
 .hover-card {
   width: 275px;
@@ -82,6 +134,12 @@
   position: relative;
   cursor: pointer;
   box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 8px 12px 28px rgba(0, 0, 0, 0.22);
 }
 
 .hover-card img {
@@ -90,22 +148,24 @@
   object-fit: cover;
   position: absolute;
   inset: 0;
-  transition: 0.4s ease;
+  transition: transform 0.5s ease;
 }
 
-.default-img {
-  opacity: 1;
+.hover-card:hover img {
+  transform: scale(1.08);
 }
 
-.hover-img {
+.hover-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 60%);
   opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
 }
 
-.hover-card:hover .default-img {
-  opacity: 0;
-}
-
-.hover-card:hover .hover-img {
+.hover-card:hover::after {
   opacity: 1;
 }
 
@@ -117,12 +177,13 @@
   color: white;
   font-weight: 600;
   z-index: 2;
+  white-space: nowrap;
 }
 .destination-text {
   position: relative;
   z-index: 2;
   text-align: center;
-  margin-top: 120px;
+  margin-top: var(--section-gap);
 }
 
 .destination-text p:first-child {
@@ -245,7 +306,7 @@
   display: flex;
   justify-content: center;
   gap: 32px;
-  margin-top: 60px;
+  margin-top: var(--section-gap);
 }
 
 .budged {
@@ -270,6 +331,21 @@
 .budged.active {
   border: 2px solid #6bc1e1;
   transform: translateY(-6px);
+  position: relative;
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  background: #6bc1e1;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .budged-header {
@@ -315,6 +391,13 @@
   gap: 8px;
 }
 
+.check {
+  color: #6bc1e1;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
 .select-btn {
   margin-top: auto;
   padding: 12px 0;
@@ -323,20 +406,16 @@
   background: #a8d8e8;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .select-btn:hover {
   background: #7fc6dd;
+  transform: translateY(-2px);
 }
 
-.budged:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-  border: 2px solid #6bc1e1;
-}
 .footer {
-  margin-top: 160px;
+  margin-top: var(--section-gap);
   display: flex;
   justify-content: center;
 }
@@ -376,6 +455,23 @@
 .social-btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-logo {
+  width: 101px;
+  height: 35px;
 }
 
 @media (max-width: 1024px) {
@@ -464,7 +560,16 @@
   .on {
     font-size: 32px;
   }
+
+  .hero-content {
+    padding: 15vh 1rem;
+  }
+
   .roadmap-section {
     padding: 0;
+  }
+
+  :root {
+    --section-gap: 60px;
   }
 }
